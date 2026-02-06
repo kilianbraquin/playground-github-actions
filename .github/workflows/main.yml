@@ -1,0 +1,21 @@
+name: Main
+
+on:
+  workflow_dispatch:
+    inputs:
+      enable_signing:
+        type: boolean
+        description: Enable code signing with Digicert
+
+permissions:
+  id-token: write # This is required for requesting the AWS JWT
+  contents: read # This is required for actions/checkout
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Test
+        run: echo ${{ env.ENABLE_WINDOWS_CODE_SIGNING }}
+        env:
+          ENABLE_WINDOWS_CODE_SIGNING: ${{ inputs.enable_signing }}
